@@ -12,6 +12,7 @@
   * [rbac](kubernetes-rbac)
   * [minikube](kubernetes-minikube)
   * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo){:target="_blank"}
+  * [go](http://stackoverflow.com){:target="_blank" rel="noopener"}
 
 * Istio
   * [install istio](istio-install)
