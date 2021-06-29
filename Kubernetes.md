@@ -1,6 +1,6 @@
 # Kubernetes
 
-* [kubectl](kubectl)
+* [kubectl](./kubectl)
 * client-go
 * kubeadm
 * network
