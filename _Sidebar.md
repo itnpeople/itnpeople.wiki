@@ -11,7 +11,7 @@
   * [security](kubernetes-security)
   * [rbac](kubernetes-rbac)
   * [minikube](kubernetes-minikube)
-  * [demo applications](kubernetes-demo)
+  * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo)
 
 * Istio
   * [install istio](istio-install)
