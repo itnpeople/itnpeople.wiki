@@ -10,7 +10,7 @@
   * [network](kubernetes-network)
   * [security](kubernetes-security)
   * [rbac](kubernetes-rbac)
-  * [minikube](kubernetes-minikube
+  * [minikube](kubernetes-minikube)
   * [demo applications](kubernetes-demo)
 
 * Istio
