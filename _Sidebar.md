@@ -11,8 +11,8 @@
   * [security](kubernetes-security)
   * [rbac](kubernetes-rbac)
   * [minikube](kubernetes-minikube)
-  * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo){:target="_blank"}
-  * [go](http://stackoverflow.com){:target="_blank" rel="noopener"}
+  * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo){target="_blank"}
+  * [go](http://stackoverflow.com){target="_blank"}
 
 * Istio
   * [install istio](istio-install)
@@ -32,7 +32,7 @@
   * [network](development-network)
   * [go-lang](development-golang)
   * [git](development-git)
-  * [httpbin](https://github.com/itnpeople/k8s.docs/tree/master/httpbin){:target="_blank"}
+  * [httpbin](https://github.com/itnpeople/k8s.docs/tree/master/httpbin){target="_blank"}
   * [jmeter](development-jmeter)
   * [etc](development-etc)
 
