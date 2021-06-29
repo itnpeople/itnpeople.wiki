@@ -5,36 +5,36 @@
 
 * Kubernetes
   * [kubectl](kubernetes-kubectl)
-  * [client-go](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.client-go.md)
-  * [kubeadm](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.kubeadm.md)
-  * [network](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.network.md)
-  * [security](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.security.md)
-  * [rbac](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.rbac.md)
-  * [minikube](https://github.com/itnpeople/k8s.docs/blob/master/minikube.md)
-  * [demo applications](https://github.com/itnpeople/k8s.docs/blob/master/demo/README.md)
+  * [client-go](kubernetes-client-go)
+  * [kubeadm](kubernetes-kubeadm)
+  * [network](kubernetes-network)
+  * [security](kubernetes-security)
+  * [rbac](kubernetes-rbac)
+  * [minikube](kubernetes-minikube
+  * [demo applications](kubernetes-demo)
 
 * Istio
-  * [install istio](https://github.com/itnpeople/k8s.docs/blob/master/istio/install.md)
-  * [install kiali](https://github.com/itnpeople/k8s.docs/blob/master/istio/install.kiali.md)
-  * [istio cli](https://github.com/itnpeople/k8s.docs/blob/master/istio/cli.md)
-  * [fortio](https://github.com/itnpeople/k8s.docs/blob/master/istio/fortio.md)
+  * [install istio](istio-install)
+  * [install kiali](istio-install.kiali)
+  * [istio cli](istio-cli)
+  * [fortio](istio-fortio)
 
 * Cloud Native
-  * [docker](https://github.com/itnpeople/k8s.docs/blob/master/docker.md)
-  * [helm](https://github.com/itnpeople/k8s.docs/blob/master/helm.md)
-  * [cloud](https://github.com/itnpeople/k8s.docs/blob/master/clouds.md)
-  * [prometheus](https://github.com/itnpeople/k8s.docs/blob/master/prometheus.md)
-  * [another](https://github.com/itnpeople/k8s.docs/blob/master/cncf.md)
+  * [docker](cloud-docker)
+  * [helm](cloud-helm)
+  * [cloud](cloud-clouds)
+  * [prometheus](cloud-prometheus)
+  * [another](cloud-cncf)
 
 * Development
-  * [shell](./shell.md)
-  * [network](./network.md)
-  * [go-lang](./golang.md)
-  * [git](./git.md)
-  * [httpbin](./charts/httpbin)
-  * [jmeter](./jmeter.md)
+  * [shell](development-shell)
+  * [network](development-network)
+  * [go-lang](development-golang)
+  * [git](development-git)
+  * [httpbin](https://github.com/itnpeople/k8s.docs/tree/master/httpbin)
+  * [jmeter](development-jmeter)
+  * [etc](development-etc)
 
-* Frameworks & development
-  * [nuxt](./nuxt.md)
-  * [general](./applications.md)
+* Frameworks
+  * [nuxt](frameworks-nuxt)
 
