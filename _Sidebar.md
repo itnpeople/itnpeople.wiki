@@ -4,7 +4,7 @@
 > 깜빡깜빡하는 늙은 개발자를 위한 정리
 
 * Kubernetes
-  * [kubectl](https://github.com/itnpeople/k8s.docs/blob/master/kubectl.md)
+  * [kubectl](kubernetes/kubectl.md)
   * [client-go](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.client-go.md)
   * [kubeadm](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.kubeadm.md)
   * [network](https://github.com/itnpeople/k8s.docs/blob/master/kubernetes.network.md)
