@@ -1,5 +1,3 @@
-# Kubernetes RBAC
-
 ## Default roles and role bindings
 > Kubernetes cluster의 pre-definiation default roles & role binings
 
