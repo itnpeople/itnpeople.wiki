@@ -27,7 +27,7 @@
   * [CNCF Projects](cncf-projects)
 
 * Development
-  * [shell](shell-scripts)
+  * [shell](shell-script)
   * [network](network)
   * [go-lang](golang)
   * [git](git)
