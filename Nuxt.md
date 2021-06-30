@@ -1,5 +1,3 @@
-# Nuxt
-
 ## Config
 
 ### Front-End runtime environment (version 2.13+ 이후)
