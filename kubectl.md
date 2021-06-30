@@ -1,4 +1,3 @@
-# kubectl 활용
 > [kubectl 치트 시트](https://kubernetes.io/ko/docs/reference/kubectl/cheatsheet/)
 
 ## Get (JSONPATH)
