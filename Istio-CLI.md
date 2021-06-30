@@ -1,5 +1,3 @@
-# Istio CLI
-
 * istio-ingressgateway HTTP NodePort  가져오기
 
 ~~~
