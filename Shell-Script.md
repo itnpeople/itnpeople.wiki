@@ -1,6 +1,3 @@
-# Shell Script
-
-
 ## curl
 
 * HTTPS 요청 with 인증서
