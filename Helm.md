@@ -1,5 +1,3 @@
-# Helm
-
 * https://github.com/helm/charts
 
 ## Install
