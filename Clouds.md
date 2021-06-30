@@ -1,4 +1,4 @@
-## aws
+## AWS
 
 ```
 ▒ aws configure                                            # cli 연결정보 설정
@@ -51,7 +51,7 @@ aws configure --profile seoul
 * Classic Load Balancer : L4/, TCP, SSL/TLS, HTTP, HTTPS
 * [제품 비교](https://aws.amazon.com/ko/elasticloadbalancing/features/#Product_comparisons)
 
-## google
+## Google
 
 ```
 # 이미지 조회
@@ -68,4 +68,13 @@ aws configure --profile seoul
 
 # region 정보
 ▒ gcloud compute regions describe us-central1
+```
+
+## Azure
+
+* credential
+
+```
+▒ az login
+▒ az ad sp create-for-rbac --sdk-auth > credentials
 ```
