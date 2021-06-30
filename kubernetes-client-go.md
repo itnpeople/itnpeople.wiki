@@ -1,5 +1,3 @@
-# Kubernetes client-go
-
 ## kubernetes api
 * [v1.17](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.17/)
 
