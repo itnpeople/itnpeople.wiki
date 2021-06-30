@@ -1,4 +1,3 @@
-# Kiali 추가 설치
 > istio 1.4.0 기준
 
 * Kiali 로그인 계정(Secret) 생성
