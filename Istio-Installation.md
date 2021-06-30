@@ -1,5 +1,3 @@
-# istio 설치방법
-
 ## 1.7.3
 > Install with Istioctl
 
