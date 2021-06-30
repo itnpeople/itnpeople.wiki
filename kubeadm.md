@@ -1,6 +1,3 @@
-# kubeadm
-
-
 ## Token
 
 * 현재 token 조회
