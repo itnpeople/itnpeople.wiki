@@ -14,8 +14,8 @@
   * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo)
 
 * Istio
-  * [install istio](istio-install)
-  * [install kiali](install.kiali)
+  * [install istio](istio-installation)
+  * [install kiali](kiali-installation)
   * [istio cli](istio-cli)
   * [fortio](istio-fortio)
 
