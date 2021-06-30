@@ -17,7 +17,7 @@
   * [install istio](istio-installation)
   * [install kiali](kiali-installation)
   * [istio cli](istio-cli)
-  * [fortio](istio-fortio)
+  * [fortio](fortio)
 
 * Cloud Native
   * [docker](cloud-docker)
