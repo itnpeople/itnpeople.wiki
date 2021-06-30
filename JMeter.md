@@ -1,5 +1,3 @@
-# JMeter
-
 ## BeanShell
 
 ### Varialbe
