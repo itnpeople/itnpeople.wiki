@@ -1,5 +1,3 @@
-# Network
-
 ## Loadbalancer
 
 * L2 (Data Link layer) : **Mac**
