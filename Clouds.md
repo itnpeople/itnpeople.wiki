@@ -78,3 +78,8 @@ aws configure --profile seoul
 ▒ az login
 ▒ az ad sp create-for-rbac --sdk-auth > credentials
 ```
+
+* region list
+```
+▒ az account list-locations -o table
+```
