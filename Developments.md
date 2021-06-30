@@ -1,5 +1,3 @@
-# 개발
-
 ## clinet 의 IP 를 식별 : X-Forwarded-For(XFF)
 > [X-Forwarded-For(XFF)](https://www.lesstif.com/software-architect/proxy-client-ip-x-forwarded-for-xff-http-header-20775886.html)
 
