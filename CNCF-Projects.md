@@ -1,4 +1,3 @@
-# CNCF Projects
 > https://www.cncf.io/projects/
 
 ## MetalLB
