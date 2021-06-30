@@ -1,5 +1,3 @@
-# golang
-
 ## go module command
 
 * `go mod init` : go.mod 파일을 생성한다.
