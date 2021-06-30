@@ -1,4 +1,3 @@
-# Kubernetes Network
 > https://kubernetes.io/docs/concepts/cluster-administration/networking/#the-kubernetes-network-model
 
 ![Kubernetes 네트워크](https://miro.medium.com/max/1400/1*qq0ioT5k9eazkHH402h3mw.png)
