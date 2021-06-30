@@ -5,7 +5,7 @@
 
 * Kubernetes
   * [kubectl](kubectl)
-  * [client-go](client-go)
+  * [client-go](kubernetes-client-go)
   * [kubeadm](kubeadm)
   * [network](kubernetes-network)
   * [security](kubernetes-security)
