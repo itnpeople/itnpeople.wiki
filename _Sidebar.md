@@ -20,21 +20,21 @@
   * [fortio](fortio)
 
 * Cloud Native
-  * [docker](cloud-docker)
-  * [helm](cloud-helm)
-  * [cloud](cloud-clouds)
-  * [prometheus](cloud-prometheus)
-  * [another](cloud-cncf)
+  * [docker](docker)
+  * [helm](helm)
+  * [cloud](clouds)
+  * [prometheus](prometheus)
+  * [CNCF Projects](cncf-projects)
 
 * Development
-  * [shell](development-shell)
-  * [network](development-network)
-  * [go-lang](development-golang)
-  * [git](development-git)
+  * [shell](shell-scripts)
+  * [network](network)
+  * [go-lang](golang)
+  * [git](git)
   * [httpbin](https://github.com/itnpeople/k8s.docs/tree/master/httpbin)
-  * [jmeter](development-jmeter)
-  * [etc](development-etc)
+  * [jmeter](jmeter)
+  * [etc](developments)
 
 * Frameworks
-  * [nuxt](frameworks-nuxt)
+  * [nuxt](nuxt)
 
