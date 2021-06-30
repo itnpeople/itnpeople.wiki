@@ -4,18 +4,18 @@
 > 깜빡깜빡하는 늙은 개발자를 위한 정리
 
 * Kubernetes
-  * [kubectl](kubernetes-kubectl)
-  * [client-go](kubernetes-client-go)
-  * [kubeadm](kubernetes-kubeadm)
+  * [kubectl](kubectl)
+  * [client-go](client-go)
+  * [kubeadm](kubeadm)
   * [network](kubernetes-network)
   * [security](kubernetes-security)
   * [rbac](kubernetes-rbac)
-  * [minikube](kubernetes-minikube)
+  * [minikube](minikube)
   * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo)
 
 * Istio
   * [install istio](istio-install)
-  * [install kiali](istio-install.kiali)
+  * [install kiali](install.kiali)
   * [istio cli](istio-cli)
   * [fortio](istio-fortio)
 
