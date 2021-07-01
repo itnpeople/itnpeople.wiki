@@ -1,6 +1,6 @@
 > [kubectl 치트 시트](https://kubernetes.io/ko/docs/reference/kubectl/cheatsheet/)
 
-## Get (JSONPATH)
+## Get
 
 * 레이블
 ~~~
@@ -9,16 +9,20 @@
 ~~~
 
 * Array
-
 ~~~
 ▒ kubectl get pod busybox -o jsonpath={.items..metadata.name}
 ~~~
 
 * array 필터링 `[?(@.name=="http")]`
-
 ~~~
 ▒ kubectl get svc/frontend -o jsonpath='{.spec.ports[?(@.name=="http")].nodePort}'
 ~~~
+
+* RAW
+```
+▒ kubectl get --raw /api/v1/nodes
+▒ kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes
+```
 
 
 ## Delete
