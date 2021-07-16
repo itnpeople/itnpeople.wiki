@@ -77,3 +77,10 @@ EOF
 > 컨테이너에서 실행 중인 애플리케이션의 속성을 환경변수로 전달
 
 * https://sgc109.github.io/2021/01/17/k8s-downward-api/
+
+
+## Kubectl 콘솔 프린트 
+
+* kubectl 콘솔 프린트 주요 로직
+  * https://github.com/kubernetes/kubernetes/blob/master/pkg/printers/internalversion/printers.go
+  * 예 : [printPod](https://github.com/kubernetes/kubernetes/blob/master/pkg/printers/internalversion/printers.go#L734)
