@@ -31,6 +31,12 @@
 ▒ git push origin :<branchname>
 ```
 
+* 리모트에서 삭제된 브랜치 로컬에 반영하기
+
+```
+▒ git remote prune origin
+```
+
 * master 브랜치의 HEAD를  develop 브랜치 HEAD로 이동하고 리모트레파지토리에 적용
 ```
 ▒ git checkout develop
