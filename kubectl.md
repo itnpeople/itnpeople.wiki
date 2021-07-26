@@ -23,6 +23,7 @@
 ▒ kubectl get --raw /api/v1/nodes
 ▒ kubectl get --raw /apis/metrics.k8s.io/v1beta1/nodes
 ▒ kubectl get --raw /api/v1/nodes/vm-live-01/proxy/stats/summary
+▒ kubectl get --raw /apis/autoscaling/v1/horizontalpodautoscalers
 ▒ kubectl get --raw /apis/autoscaling/v1/namespaces/monitoring/horizontalpodautoscalers/jaeger-operator-jaeger-collector
 ```
 
