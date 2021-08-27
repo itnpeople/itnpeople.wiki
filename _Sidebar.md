@@ -10,8 +10,10 @@
   * [network](kubernetes-network)
   * [security](kubernetes-security)
   * [rbac](kubernetes-rbac)
+  * [prometheus](prometheus)
   * [metrics](kubernetes-metrics)
   * [minikube](minikube)
+
   * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo)
 
 
