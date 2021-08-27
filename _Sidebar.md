@@ -13,7 +13,6 @@
   * [prometheus](prometheus)
   * [metrics](kubernetes-metrics)
   * [minikube](minikube)
-
   * [demo applications](https://github.com/itnpeople/itnpeople/tree/master/demo)
 
 
