@@ -4,8 +4,7 @@
 
 ```
 ▒ minikube start
-▒ minikube start --cpus=2 --memory=4096
-▒ minikube start --driver=virtualbox
+▒ minikube start --cpus=2 --memory=4096 --driver=virtualbox
 ```
 
 * api-server Cross-Domain 허용
