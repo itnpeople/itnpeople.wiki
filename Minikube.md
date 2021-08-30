@@ -1,7 +1,11 @@
 ##  시작(생성)
 
+* https://minikube.sigs.k8s.io/docs/start/
+
 ```
 ▒ minikube start
+▒ minikube start --cpus=2 --memory=4096
+▒ minikube start --driver=virtualbox
 ```
 
 * api-server Cross-Domain 허용
