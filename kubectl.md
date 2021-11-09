@@ -144,6 +144,7 @@
 
 ```
 ▒ kubectl config set-cluster kubernetes --insecure-skip-tls-verify=true
+▒ kubectl k config set-context --current --namespace=knative-serving
 ```
 
 ## Dashboard
