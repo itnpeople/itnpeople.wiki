@@ -18,16 +18,16 @@
 * hyperkit 설치
 
 ~~~
-$ brew install hyperkit
+▒ brew install hyperkit
 
-$ curl -LO https://storage.googleapis.com/minikube/releases/latest/docker-machine-driver-hyperkit \
+▒ curl -LO https://storage.googleapis.com/minikube/releases/latest/docker-machine-driver-hyperkit \
 && sudo install -o root -g wheel -m 4755 docker-machine-driver-hyperkit /usr/local/bin/
 ~~~
 
 * minikube 클러스터 생성
 
 ~~~
-$ minikube start --memory=10240 --cpus=8 --disk-size=30g -p knative \
+▒ minikube start --memory=10240 --cpus=8 --disk-size=30g -p knative \
   --kubernetes-version=v1.20.0 \
   --vm-driver=hyperkit
 ~~~
@@ -43,9 +43,7 @@ $ minikube start --memory=10240 --cpus=8 --disk-size=30g -p knative \
 
 ## Extra config
 ~~~
-$ minikube start --memory=10240 --cpus=8 --disk-size=30g -p extra \
-  --kubernetes-version=v1.20.0 \
-  --vm-driver=hyperkit \
+▒ minikube start --memory=10240 --cpus=8 --disk-size=30g -p extra \
   --extra-config=apiserver.enable-admission-plugins="LimitRanger,NamespaceExists,NamespaceLifecycle,ResourceQuota,ServiceAccount,DefaultStorageClass,MutatingAdmissionWebhook"
 ~~~
 
