@@ -163,6 +163,34 @@ bbbb.bbbb.cccc
 cb-cluster-w-xzuz4
 ```
 
+## Shell Script
+
+* key=value 파라메터 구현 `./credentials.sh aws="..."  gcp="...."`
+
+
+```
+for ARGUMENT in "$@"
+do
+
+    KEY=$(echo $ARGUMENT | cut -f1 -d=)
+    VALUE=$(echo $ARGUMENT | cut -f2 -d=)   
+
+    case "$KEY" in
+            aws)        AWS_FILE=${VALUE} ;;
+            gcp)        GCP_FILE=${VALUE} ;;
+            azure)      AZURE_FILE=${VALUE} ;;
+            alibaba)    ALIBABA_FILE=${VALUE} ;;
+            tencent)    TENCENT_FILE=${VALUE} ;;
+            oepnstack)  OPENSTACK_FILE=${VALUE} ;;
+            *)   
+    esac    
+
+
+done
+
+echo "AWS_FILE=${AWS_FILE}"
+```
+
 ## systemd
 > https://fmd1225.tistory.com/93
 
