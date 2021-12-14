@@ -1,8 +1,3 @@
-## Table of contents
-
-### Tips
-> 깜빡깜빡하는 늙은 개발자를 위한 정리
-
 * Kubernetes
   * [kubectl](kubectl)
   * [client-go](kubernetes-client-go)
