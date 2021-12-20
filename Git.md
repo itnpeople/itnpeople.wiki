@@ -379,7 +379,7 @@ EOF
 * `.git.config` 파일을 열어  romete 섹션에 `fetch = +refs/pull/*/head:refs/remotes/origin/pr/*` 을 추가 (remote 가 `upstream` 인 경우)
 
 ```
-▒ vi .git.config
+▒ vi .git/config
 ```
 
 ```
@@ -389,9 +389,10 @@ EOF
   fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
 ```
 
+* 로컬 branch 생성
 ```
 ▒ git fetch upstream
-▒ git checkout origin/pr/17
+▒ git checkout -b pr-119 origin/pr/119
 ```
 
 ## Git-Flow (브랜치 전략)
