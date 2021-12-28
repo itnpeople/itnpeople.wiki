@@ -32,6 +32,7 @@
 ```
 # 2행 1번째 컬럼 값 
 ▒ kubeadm token list | awk 'FNR==2 {print $1}'
+▒ kubeadm token list | awk 'FNR==2 {print "token = " $1}'
 
 # output 라인 갯수
 ▒ kubectl get nodes | awk 'END { print NR }'
