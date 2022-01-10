@@ -44,6 +44,11 @@
 ▒ git push origin +master
 ```
 
+* 리모트 브랜치의 더 이상 유효하지 않은 참조 브랜치 Clean-up
+```
+▒ git remote prune origin
+```
+
 ## Tag 
 
 * 태깅
