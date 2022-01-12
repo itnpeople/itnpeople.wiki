@@ -147,6 +147,12 @@
 ▒ kubectl k config set-context --current --namespace=knative-serving
 ```
 
+## Set Env.
+
+```
+▒ kubectl set env ds/canal -n kube-system IP_AUTODETECTION_METHOD=interface=eth0.*
+```
+
 ## Dashboard
 
 * Dashboard 배포
