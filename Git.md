@@ -294,7 +294,9 @@ EOF
 
 ## Pull Request
 
-### 1단계. 준비작업
+### PR 개발 프로세스
+
+#### 1단계. 준비작업
 > 개발 작업 이전에 forked repoistory 에서 clone 받은 디렉토리에  원격 리모트(upstream)가 없다면 원격 리모트를 추가하고 forked repository 에 원격 repository 의 최신 소스들을 동기화 한다.
  
 
@@ -325,7 +327,7 @@ EOF
 ▒ git push origin +master
 ```
 
-### 2단계. 개발
+#### 2단계. 개발
 > 개발 할 branch를 신규 생성하고 해당 branch 에서 개발 작업을 수행한다.
 
 
@@ -340,7 +342,7 @@ EOF
 * 개발작업을 수행 한다.
 
 
-### 3단계. Pull Request 준비 작업
+#### 3단계. Pull Request 준비 작업
 > "Pull Request" 수행 전 커밋을 합친 후 다시 한번 원격 리모트 repository 와 동기화하여 최신 소스를 branch 에 반영한다.
 
 
@@ -359,7 +361,7 @@ EOF
 ▒ git rebase upstream/master
 ```
 
-### 4단계. Pull Request
+#### 4단계. Pull Request
 
 * Fork 받은 http://github.com/<user>/<repository name> 에서 "Pull Request" 생성
 
