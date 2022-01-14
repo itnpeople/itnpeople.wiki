@@ -379,15 +379,15 @@ EOF
 ```
 
 
-## Pull Request Local 동기화
+### Pull Request Local 동기화
 
-### 해당 PR 만 
+#### 해당 PR 만 
 
 ```
 ▒ git pull origin pull/110/head:pr-110
 ```
 
-### fetch 시 마다 전체 동기화
+#### fetch 시 마다 전체 동기화
 
 * `.git.config` 파일을 열어  romete 섹션에 `fetch = +refs/pull/*/head:refs/remotes/origin/pr/*` 을 추가 (remote 가 `upstream` 인 경우)
 
@@ -408,7 +408,7 @@ EOF
 ▒ git checkout -b pr-119 origin/pr/119
 ```
 
-### 참조 PR 제거 는 `git remote prune origin` 멍령 사용
+#### 참조 PR 제거 는 `git remote prune origin` 멍령 사용
 
 
 ## Git-Flow (브랜치 전략)
