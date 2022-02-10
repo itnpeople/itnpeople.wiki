@@ -21,7 +21,7 @@
 * [Tag](#tag)
 * [동기화](#동기화)
   * [로컬 branch를 원격 repository와 동기화](#로컬-branch를-원격-repository와-동기화)
-  * [포크한 repository와 원본 repository 동기화](#포크한-repository와-원본-repository-동기화)
+  * [forked repository와 원본 repository 동기화](#forked-repository와-원본-repository-동기화)
 * [Subtree](#subtree)
 * [Pull Request](#pull-request)
 * [Github](#Github)
@@ -261,7 +261,7 @@ master branch를 먼저 patch 한후 동기화하고자 하는 branch로 checkou
 * `reset --hard` 명령은 작업 디렉토리와 인덱스의 상태를 모두 리셋하므로 주의
 
 
-### 포크한 repository와 원본 repository 동기화
+### forked repository와 원본 repository 동기화
 
 * 원본 repository (upstream) 등록
 ```
