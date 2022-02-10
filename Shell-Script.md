@@ -1,4 +1,24 @@
+
+**Table of Contents**
+
+* [curl](#curl)
+
+* [Standard IO](#standard-io)
+  * [cut](#cut) : 파일 또는 표준입력 문자열을 잘라 출력
+  * [awk](#awk) : 표준입력 문자열를 행과 단어 별로 처리해 출력
+  * [tee](#tee) : 표준입력을 표준출력 또는 파일에 쓰는 명령어
+  * [sed](#sed) : 표준입력 문자열을 (행)추가, 변환, 제거하여 출력
+  * [텍스트 파일 라인별 출력](#텍스트-파일-라인별-출력)
+* [텍스트 파일 생성](#텍스트-파일-생성)
+* [Use cases of Shell](#use-cases-of-shell)
+  * [key=value 파라메터](#keyvalue-파라메터)
+* [System Daemon](#system-daemon)
+  * [systemd](#systemd)
+  * [systemctl](#systemctl)
+* [Kernel](#Kernel)
+
 ## curl
+> 다양한 통신 프로토콜을 이용하여 데이터를 전송하기 위한 라이브러리와 명령 줄 도구
 
 * HTTPS 요청 with 인증서
 ~~~
@@ -15,10 +35,10 @@
 ▒ curl -i https://httpbin.org/ip                                                 # -i : print with http-headers
 ~~~
 
-## 문자열 조작
+## Standard IO
 
 ### cut
->  구분자로 문자열 추출
+> 파일 또는 표준입력 문자열을 잘라 출력
 
 * `cut -f1 -d ' '` : ' ' 로 구분 했을 때 첫번째 컬럼
 
@@ -27,7 +47,7 @@
 ~~~
 
 ### awk
-> 문자열 처리
+> 표준입력 문자열를 행과 단어 별로 처리해 출력
 
 ```
 # 2행 1번째 컬럼 값 
@@ -38,17 +58,67 @@
 ▒ kubectl get nodes | awk 'END { print NR }'
 ```
 
+### tee
+> 표준입력을 표준출력 또는 파일에 쓰는 명령어
 
-## 커널
 
+* 파일에 행 추가
 ~~~
-▒ lsmod | grep 8021q  # 커널에서 vlan 모듈(8021q) 존재 확인
-▒ modprobe 8021q      # 커널에 vlan 모듈(8021q) 추가
+▒  echo "set \$l7 ${COMMAND};" | sudo tee -a /usr/local/nginx/conf/nginx-test.conf"
 ~~~
 
-## 파일 조작
+### sed
+> 표준입력 문자열을 (행)추가, 변환, 제거하여 출력
 
-### 파일 생성
+* admin.conf 파일에서 `server:` 로 시작하는 행에서 `server: (none)` 행을 추가하고 5번행을 삭제해 출력한다.
+~~~
+▒ sed -e '/server:/i\server: (none)' -e '5d'  admin.conf
+~~~
+
+* admin.conf 파일에서 5번행을  `    server: https://100.100.100.0:6443` 로 교체해서 출력
+~~~
+▒ sed '5s/.*/    server: https:\/\/100.100.100.0:6443/g' /etc/kubernetes/admin.conf
+~~~
+
+* credentials 파일 2행에서 `aws_secret_access_key = ` 문자열을 제거하고 출력
+~~~
+▒ head -n 2 credentials | tail -n 1 | sed  's/aws_secret_access_key = //g'
+~~~
+
+* /etc/hosts 파일에서 `127.0.0.1` 로 시작 하는 행을 `127.0.0.1 localhost itnp.kr` 로 변경
+```
+▒ sed -i "s/127.0.0.1.*/127.0.0.1 localhost itnp.kr/g" /etc/hosts
+```
+
+* 문자열 `aaaa` 를  `bbbb` 로 replace
+
+```
+▒ echo "aaaa.bbbb.cccc" | sed -e "s/aaaa/bbbb/g"
+
+bbbb.bbbb.cccc
+```
+
+* 큰따옴표를 제거 Replace - "\"를 앞에 붙여줌
+
+```
+▒ echo "\"cb-cluster-w-xzuz4\"" | sed -e "s/\"//g"
+
+cb-cluster-w-xzuz4
+```
+
+### 텍스트 파일 라인별 출력
+
+* 파일을 읽어  LF(line feed) 를 "\n" 로 전환한 문자열로 변환
+~~~
+# 방법 1
+▒ while read line; do if [[ "$line" != "" ]]; then echo -n "$line\n";fi; done < aaa.txt
+
+# 방법 2
+▒ cat aaa.txt | while read line; do if [[ "$line" != "" ]]; then echo -n "$line\n";fi; done
+~~~
+
+
+## 텍스트 파일 생성
 
 * echo 명령으로 파일 만들기
 
@@ -96,78 +166,11 @@ EOF
 ~~~
 
 
-### 파일 LF(line feed) 문자열 변환
+## Use cases of Shell
 
-* 파일(gcp.key)을 라인별로 읽어서 "\n" 붙여 문자열로 만들기
-~~~
-▒ while read line; do
-	if [[ "$line" != "" ]]; then
-		V_PKEY="$V_PKEY$line\n";
-	fi
-done < "gcp.key"
+### key=value 파라메터
 
-▒ echo $V_PKEY
-~~~
-
-* 파일을 읽어  LF(line feed) 를 "\n" 로 전환한 문자열로 변환
-~~~
-# 방법 1
-▒ while read line; do if [[ "$line" != "" ]]; then echo -n "$line\n";fi; done < aaa.txt
-
-# 방법 2
-▒ cat aaa.txt | while read line; do if [[ "$line" != "" ]]; then echo -n "$line\n";fi; done
-~~~
-
-
-### 파일 수정 `tee`
-
-* 파일에 행 추가
-~~~
-▒  echo "set \$l7 ${COMMAND};" | sudo tee -a /usr/local/nginx/conf/nginx-test.conf"
-~~~
-
-### 파일 문자열(행) 추가, 변환, 제거 `sed`
-
-* admin.conf 파일에서 `server:` 로 시작하는 행에서 `server: (none)` 행을 추가하고 5번행을 삭제해 출력한다.
-~~~
-▒ sed -e '/server:/i\server: (none)' -e '5d'  admin.conf
-~~~
-
-* admin.conf 파일에서 5번행을  `    server: https://100.100.100.0:6443` 로 교체해서 출력
-~~~
-▒ sed '5s/.*/    server: https:\/\/100.100.100.0:6443/g' /etc/kubernetes/admin.conf
-~~~
-
-* credentials 파일 2행에서 `aws_secret_access_key = ` 문자열을 제거하고 출력
-~~~
-▒ head -n 2 credentials | tail -n 1 | sed  's/aws_secret_access_key = //g'
-~~~
-
-* /etc/hosts 파일에서 `127.0.0.1` 로 시작 하는 행을 `127.0.0.1 localhost itnp.kr` 로 변경
-```
-▒ sed -i "s/127.0.0.1.*/127.0.0.1 localhost itnp.kr/g" /etc/hosts
-```
-
-* 문자열 `aaaa` 를  `bbbb` 로 replace
-
-```
-▒ echo "aaaa.bbbb.cccc" | sed -e "s/aaaa/bbbb/g"
-
-bbbb.bbbb.cccc
-```
-
-* 큰따옴표를 제거 Replace - "\"를 앞에 붙여줌
-
-```
-▒ echo "\"cb-cluster-w-xzuz4\"" | sed -e "s/\"//g"
-
-cb-cluster-w-xzuz4
-```
-
-## Shell Script
-
-* key=value 파라메터 구현 `./credentials.sh aws="..."  gcp="...."`
-
+`./credentials.sh aws="..."  gcp="...."`
 
 ```
 for ARGUMENT in "$@"
@@ -192,7 +195,10 @@ done
 echo "AWS_FILE=${AWS_FILE}"
 ```
 
-## systemd
+
+## System Daemon
+
+### systemd
 > https://fmd1225.tistory.com/93
 
 ### servaice 파일 
@@ -232,7 +238,7 @@ EOF'
 ▒ systemctl show kubelet.service
 ```
 
-## systemctl
+### systemctl
 
 ```
 # 실패 서비스 조회
@@ -259,3 +265,10 @@ EOF'
 # targe 조회
 ▒ systemctl list-units --type target --all
 ```
+
+## Kernel
+
+~~~
+▒ lsmod | grep 8021q  # 커널에서 vlan 모듈(8021q) 존재 확인
+▒ modprobe 8021q      # 커널에 vlan 모듈(8021q) 추가
+~~~
