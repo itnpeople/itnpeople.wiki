@@ -1,4 +1,13 @@
-## go module command
+**Table of Contents**
+
+* [go module](#go-module)
+* [DataType](#datatype)
+* [Libraries](#libraries)
+  * [go-humanize (format)](#go-humanize-format)
+  * [Kubernetes go-client](#kubernetes-go-client)
+
+
+## go module
 
 * `go mod init` : go.mod 파일을 생성한다.
 * `go list -m all` : Build시 사용된 Module들의 Version 확인한다.
@@ -23,7 +32,7 @@ fmt.Printf("%d%%", int64(99))      // 99%
 
 ## Libraries
 
-###  Format
+### go-humanize (format)
 [github.com/dustin/go-humanize](https://github.com/dustin/go-humanize)
 
 ```
