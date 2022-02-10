@@ -1,3 +1,25 @@
+**Table of Contents**
+
+* [Loadbalancer](#loadbalancer)
+* [호스트명 변경](#호스트명-변경)
+* [도메인 점검](#도메인-점검)
+* [원격서버 포트 점검](#원격서버-포트-점검)
+  * [`nc` (network cat)](#nc-network-cat)
+  * [`nmap`](#nmap)
+* [로컬 포트 점검](#로컬-포트-점검)
+  * [`losf`](#losf)
+  * [`netstat`](#netstat)
+* [퍼블릭 아이피 얻기](#퍼블릭-아이피-얻기)
+* [`ip`](#ip)
+* [IP alias](#ip-alias)
+* [라우팅 정보 조회](#라우팅-정보-조회)
+* [라우팅 테이블](#라우팅-테이블)
+* [NAT](#nat)
+  * [`iptable`](#iptable)
+  * [NAT use cases](#nat-use-cases)
+* [Packet dump `tcpdump`](#packet-dump-tcpdump)
+
+
 ## Loadbalancer
 
 * L2 (Data Link layer) : **Mac**
@@ -6,7 +28,9 @@
 * L7 (Application layer) : **IP + Port + 패킷**
 
 
-## ubuntu 호스트명 변경
+## 호스트명 변경
+
+* hostnamectl
 ~~~
 ▒  hostnamectl set-hostname "cb-k8s-master" && exec bash
 ~~~
@@ -19,43 +43,71 @@
 ~~~
 
 
-## nslookup
+## 도메인 점검
 
-~~~
-▒ nslookup 209.132.183.181  # IP로 도메인 찾기
-▒ nslookup redhat.com 8.8.8.8 # 특정 DNS (8.8.8.8 google)를 사용하여 도메인 검색
-~~~
+* `nslookup` : DNS 서버에 질의하여, 도메인의 정보를 조회 하는 명령어
+
+* IP로 도메인 찾기
+```
+▒ nslookup 209.132.183.181
+```
+
+* 특정 DNS (8.8.8.8 google)를 사용하여 도메인 검색
+
+```
+▒ nslookup redhat.com 8.8.8.8
+```
+
 
 ## 원격서버 포트 점검
 
-* nc (network cat)
+### `nc` (network cat)
+
 ~~~
 # network cat
 ▒ nc -z 8.8.8.8 53
 ~~~
 
-* nmap
+### `nmap`
+
 ~~~
 # nmap
 ▒ nmap localhost
 ▒ nmap ko.wikipedia.org -p 80
 ~~~
 
-## 로컬 포트 확인 
+## 로컬 포트 점검
 
-* [losf](https://zetawiki.com/wiki/리눅스_lsof)
-~~~
+### `losf` 
+* https://zetawiki.com/wiki/리눅스_lsof
+* "List Open Files" 시스템에서 열려있는 파일에 대한 정보를 출력
+
+```
 ▒ lsof -i -nP | grep LISTEN | awk '{print $(NF-1)" "$1}' | sort -u
-~~~
 
-* [netstat](https://zetawiki.com/wiki/리눅스_netstat))
+```
+
+* 특정 포트를 사용하는 프로세스 정보 보기
+```
+▒ lsof -i TCP:22
+```
+
+* 특정 명령어가 사용하는 포트
+```
+▒ lsof -c httpd
+```
+
+### `netstat`
+* https://zetawiki.com/wiki/리눅스_netstat
+
 ~~~
 ▒ netstat -tnlp
 ~~~
 
+
 ## 퍼블릭 아이피 얻기
 
-* [dig](https://zetawiki.com/wiki/리눅스_dig)
+* [`dig`](https://zetawiki.com/wiki/리눅스_dig)
 
 ~~~
 # yum install -y bind-utils
@@ -64,36 +116,8 @@
 ▒ curl ifconfig.me
 ~~~
 
-## ip addr, [ifconfig](https://zetawiki.com/wiki/리눅스_ifconfig)
 
-~~~
-# yum install -y net-tools
-
-# public ip로 network interface 생성
-▒ ifconfig eth0:1 $(dig +short myip.opendns.com @resolver1.opendns.com) up
-▒ ifconfig eth0:1 $(dig +short myip.opendns.com @resolver1.opendns.com) up
-
-# nic 비활성화
-▒ ifconfig eth0:1 down
-
-▒ ip addr
-~~~
-
-* Get IP Address
-```
-▒ ip -o route get 8.8.8.8 | sed -e 's/^.* src \([^ ]*\) .*$/\1/'
-
-172.20.0.2
-```
-
-* 메인 network interface 이름 얻기
-~~~
-▒ ip route get 8.8.8.8 | awk '{ print $5; exit }'
-
-eth0
-~~~
-
-## ip 명령어
+## `ip`
 
 ```
 ▒ ip addr show                                            # ip 정보 출력
@@ -107,6 +131,42 @@ eth0
 ▒ ip route add 10.20.12.0/24 via 192.168.5.1 dev eth0     # 정적 라우팅 정보 설정
 ▒ ip route del 10.20.12.0/24                              # 정적 라우팅 정보 삭제
 ```
+
+## IP alias 
+
+* 활성화
+
+```
+# yum install -y net-tools
+▒ ifconfig eth0:1 $(dig +short myip.opendns.com @resolver1.opendns.com) up
+```
+
+* 비활성화
+```
+▒ ifconfig eth0:1 down
+▒ ip addr
+```
+
+
+## 라우팅 정보 조회
+
+* Destination host 라우팅 정보 조회
+
+```
+▒ ip -o route get 8.8.8.8
+▒ ip -o route get 8.8.8.8 | sed -e 's/^.* src \([^ ]*\) .*$/\1/'
+
+172.20.0.2
+```
+
+* 라우팅 network interface 조회
+
+```
+▒ ip route get 8.8.8.8 | awk '{ print $5; exit }'
+
+eth0
+```
+
 
 ## 라우팅 테이블
 
@@ -136,16 +196,16 @@ eth0
 ▒ route del -net 111.222.33.44 netmask 255.255.255.255 dev eth0 # 삭제
 ```
 
-### Use Case
-
-* 111.222.33.44, 111.222.33.* 들어오는 네트워크 요청에 대해 nic eth0 로 응답
+* (에) 111.222.33.44, 111.222.33.* 들어오는 네트워크 요청에 대해 nic eth0 로 응답
 ```
 ▒ route add -net 111.222.33.44 netmask 255.255.255.255 dev eth0	
 ▒ route add -net 111.222.33.0 netmask 255.255.255.0 dev eth0
 ```
 
 
-## NAT (iptable)
+## NAT
+
+### `iptable`
 
 * Chain
   * PREROUTING :외부로부터 들어오는 트래픽
@@ -176,7 +236,8 @@ eth0
 ▒ iptables -nL POSTROUTING -t nat  --line-number
 ▒ iptables -t nat -D POSTROUTING 7                   # 7은 라인번호(num)
 ```
-### Use Case
+
+### NAT use cases
 
 * `<ip-1>`로 나가는 패킷의 source ip를  `<ip-2>` 로 변환
 ```
@@ -217,7 +278,7 @@ eth0
 ▒ iptables -t nat -A OUTPUT -d 18.180.118.194 -j DNAT --to-destination 172.10.0.134
 ```
 
-### tcpdump
+## Packet dump `tcpdump`
 
 * `ping`으로 source-ip, destination-ip 확인 가능
 
@@ -229,8 +290,3 @@ eth0
 ```
 ▒  tcpdump -i eth0 src 172.10.0.191 and port 8080 and dst 54.248.191.23
 ```
-
-
-## 참조
-![Kubernetes 네트워크](https://miro.medium.com/max/1400/1*qq0ioT5k9eazkHH402h3mw.png)
-* [출처 - Kubernetes 네트워크 정리](https://sookocheff.com/post/kubernetes/understanding-kubernetes-networking-model/)
