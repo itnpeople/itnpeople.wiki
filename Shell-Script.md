@@ -6,8 +6,8 @@
 * [Standard IO](#standard-io)
   * [cut](#cut) : 바이트, 문자열, 필드 기준으로 문자열을 잘라 출력
   * [awk](#awk) : 행과 단어 별로 처리해 출력
-  * [tee](#tee) : 표준출력 또는 파일에 쓰는 명령어
   * [sed](#sed) : (행)추가, 변환, 제거 처리하여 출력
+  * [tee](#tee) : 표준출력 또는 파일에 쓰는 명령어
   * [텍스트 파일 라인별 출력](#텍스트-파일-라인별-출력)
 * [텍스트 파일 생성](#텍스트-파일-생성)
 * [Use cases of Shell](#use-cases-of-shell)
@@ -57,16 +57,6 @@
 # output 라인 갯수
 ▒ kubectl get nodes | awk 'END { print NR }'
 ```
-
-### tee
-> 표준입력을 표준출력 또는 파일에 쓰는 명령어
-
-
-* 파일에 행 추가
-~~~
-▒  echo "set \$l7 ${COMMAND};" | sudo tee -a /usr/local/nginx/conf/nginx-test.conf"
-~~~
-
 ### sed
 > 표준입력을 (행)추가, 변환, 제거 처리하여 출력
 
@@ -105,6 +95,15 @@ bbbb.bbbb.cccc
 
 cb-cluster-w-xzuz4
 ```
+
+### tee
+> 표준입력을 표준출력 또는 파일에 쓰는 명령어
+
+* 파일에 행 추가
+~~~
+▒  echo "set \$l7 ${COMMAND};" | sudo tee -a /usr/local/nginx/conf/nginx-test.conf"
+~~~
+
 
 ### 텍스트 파일 라인별 출력
 
