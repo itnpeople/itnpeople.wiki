@@ -1,23 +1,23 @@
 
 **Table of Contents**
 
-* [curl](#curl)
+* [`curl`](#curl)
 
 * [Standard IO](#standard-io)
-  * [cut](#cut) : 바이트, 문자열, 필드 기준으로 문자열을 잘라 출력
-  * [awk](#awk) : 행과 단어 별로 처리해 출력
-  * [sed](#sed) : (행)추가, 변환, 제거 처리하여 출력
-  * [tee](#tee) : 표준출력 또는 파일에 쓰는 명령어
+  * [`cut`](#cut) : 바이트, 문자열, 필드 기준으로 문자열을 잘라 출력
+  * [`awk`](#awk) : 행과 단어 별로 처리해 출력
+  * [`sed`](#sed) : (행)추가, 변환, 제거 처리하여 출력
+  * [`tee`](#tee) : 표준출력 또는 파일에 쓰는 명령어
   * [텍스트 파일 라인별 출력](#텍스트-파일-라인별-출력)
 * [텍스트 파일 생성](#텍스트-파일-생성)
 * [Use cases of Shell](#use-cases-of-shell)
   * [key=value 파라메터](#keyvalue-파라메터)
 * [System Daemon](#system-daemon)
-  * [systemd](#systemd)
-  * [systemctl](#systemctl)
+  * [`systemd`](#systemd)
+  * [`systemctl`](#systemctl)
 * [Kernel](#Kernel)
 
-## curl
+## `curl`
 > 다양한 통신 프로토콜을 이용하여 데이터를 전송하기 위한 라이브러리와 명령 줄 도구
 
 * HTTPS 요청 with 인증서
@@ -37,7 +37,7 @@
 
 ## Standard IO
 
-### cut
+### `cut`
 > 파일 또는 표준입력 문자열을 바이트, 문자열, 필드 기준으로 문자열을 잘라 출력
 
 * `cut -f1 -d ' '` : ' ' 로 구분 했을 때 첫번째 컬럼
@@ -46,7 +46,7 @@
 ▒ kubectl get secrets | grep default | cut -f1 -d ' '
 ~~~
 
-### awk
+### `awk`
 > 표준입력 문자열를 행과 단어 별로 처리해 출력
 
 ```
@@ -57,7 +57,7 @@
 # output 라인 갯수
 ▒ kubectl get nodes | awk 'END { print NR }'
 ```
-### sed
+### `sed`
 > 표준입력을 (행)추가, 변환, 제거 처리하여 출력
 
 * admin.conf 파일에서 `server:` 로 시작하는 행에서 `server: (none)` 행을 추가하고 5번행을 삭제해 출력한다.
@@ -96,7 +96,7 @@ bbbb.bbbb.cccc
 cb-cluster-w-xzuz4
 ```
 
-### tee
+### `tee`
 > 표준입력을 표준출력 또는 파일에 쓰는 명령어
 
 * 파일에 행 추가
@@ -119,7 +119,7 @@ cb-cluster-w-xzuz4
 
 ## 텍스트 파일 생성
 
-* echo 명령으로 파일 만들기
+* `echo`로 파일 만들기
 
 ~~~
 ▒  echo -e "[Interface]
@@ -128,7 +128,7 @@ ListenPort = 51820
 PrivateKey = $(sudo wg genkey)" | sudo tee /etc/wireguard/wg0.conf
 ~~~
 
-* cat 으로 파일 생성 sudo
+* `cat` 으로 파일 생성 sudo
 ~~~
 ▒ sudo bash -c 'cat > /etc/docker/daemon.json <<EOF
 {
@@ -150,7 +150,7 @@ kubectl get nodes --no-headers | awk 'END { print NR }'
 ~~~
 
 
-* cat 으로 파일 생성 sudo
+* `sudo cat` 으로 파일 생성 
 ~~~
 ▒ sudo cat <<EOF> /etc/docker/daemon.json
 {
@@ -197,7 +197,7 @@ echo "AWS_FILE=${AWS_FILE}"
 
 ## System Daemon
 
-### systemd
+### `systemd`
 > https://fmd1225.tistory.com/93
 
 ### servaice 파일 
@@ -237,7 +237,7 @@ EOF'
 ▒ systemctl show kubelet.service
 ```
 
-### systemctl
+### `systemctl`
 
 ```
 # 실패 서비스 조회
