@@ -388,7 +388,7 @@ master branch를 먼저 patch 한후 동기화하고자 하는 branch로 checkou
 #### 해당 PR 만 
 
 ```
-▒ git pull origin pull/110/head:pr-110
+▒ git pull upstream pull/110/head:pr-110
 ```
 
 #### fetch 시 마다 전체 동기화
