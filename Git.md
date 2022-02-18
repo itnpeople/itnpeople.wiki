@@ -24,6 +24,10 @@
   * [forked repository와 원본 repository 동기화](#forked-repository와-원본-repository-동기화)
 * [Subtree](#subtree)
 * [Pull Request](#pull-request)
+  * [Pull Request 개발 프로세스](#pull-request-개발-프로세스)
+  * [Pull Request 로컬 repository 동기화](#pull-request-로컬-repository-동기화)
+
+
 * [Github](#Github)
   * [Github Container Registry (ghcr.io)](#github-container-registry-ghcrio)
   * [Github Workflow](#github-workflow)
