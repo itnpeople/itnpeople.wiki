@@ -1,3 +1,10 @@
+## Developer memo
+
+### Popular contents
+  * [git](git)
+  * [shell](shell-script)
+  * [kubectl](kubectl)
+
 ### Table of Contents
 
 * Development
