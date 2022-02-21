@@ -79,17 +79,12 @@
 ▒ git push origin :<branchname>
 ```
 
-* 원격에서 삭제된 branch 로컬에 반영
+* 원격에서 삭제된(유효하지 않은) branch 로컬에 반영
 
 ```
 ▒ git remote prune origin
 ```
 
-
-* 유효하지 않은 원격 branch clean-up
-```
-▒ git remote prune origin
-```
 
 ### 삭제된 branch 복구
 
