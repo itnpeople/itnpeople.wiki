@@ -42,7 +42,7 @@
 ## Head
 
 * HEAD@{숫자} : 이전 {숫자} 만큼 이전 위치
-* HEAD^ : 현재 바로 이전 위치로 이동
+* HEAD^ : 현재 바로 이전 위치
 
 ```
 ▒ git checkout HEAD~1
