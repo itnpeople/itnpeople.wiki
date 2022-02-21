@@ -396,7 +396,7 @@ master branch를 먼저 patch 한후 동기화하고자 하는 branch로 checkou
 * 변경 분 fetch
 
 ```
-▒ git fetch upstream pull/100/head
+▒ git fetch upstream pull/110/head
 ```
 
 #### fetch 시 마다 전체 동기화
