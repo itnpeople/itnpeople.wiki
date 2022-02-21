@@ -45,17 +45,24 @@
 * HEAD^ : 현재 바로 이전 위치로 이동
 
 ```
-# history back -1
 ▒ git checkout HEAD~1
+▒ git checkout HEAD~10
+```
 
-# come back
+* commit hash 사용하여 이동
+```
+▒ git checkout 9e3d7504026a23740da8b3fd001a7954092d375b
+```
+
+* come back
+```
 ▒ git checkout master
 ```
 
 * master branch의 HEAD를 develop branch HEAD로 이동하고 원격 repository에 적용
 
 ```
-▒ git checkout <branch>
+▒ git checkout develop
 ▒ git branch -f master HEAD
 ▒ git push origin +master
 ```
