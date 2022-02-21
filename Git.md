@@ -2,12 +2,7 @@
 
 * [Head](#head)
 * [Branch](#branch)
-  * [branch 생성](#branch-생성)
-  * [branch 삭제](#branch-삭제)
   * [삭제된 branch 복구](#삭제된-branch-복구)
-  * [branch 이동](#branch-이동)
-  * [원격에서 삭제된 branch 로컬에 반영](#원격에서-삭제된-branch-로컬에-반영)
-  * [유효하지 않은 원격 branch clean-up](#유효하지-않은-원격-branch-clean-up)
 * [Commit](#commit)
   * [Commit 합치기](#commit-합치기)
   * [Commit 메시지 수정](#commit-메시지-수정)
@@ -69,19 +64,31 @@
 
 ## Branch 
 
-### branch 생성
+* branch 생성
 ```
 ▒ git branch <branchname>
 ▒ git push origin <branchname>
 ▒ git checkout <branchname>
 ```
 
-### branch 삭제
+* branch 삭제
 
 ```
 ▒ git checkout master
 ▒ git branch -D <branchname>
 ▒ git push origin :<branchname>
+```
+
+* 원격에서 삭제된 branch 로컬에 반영
+
+```
+▒ git remote prune origin
+```
+
+
+* 유효하지 않은 원격 branch clean-up
+```
+▒ git remote prune origin
 ```
 
 ### 삭제된 branch 복구
@@ -96,26 +103,6 @@
 
 ```
 ▒ git checkout -b <deleted branch name> HEAD@{숫자}
-```
-
-
-
-### branch 이동
-
-```
-▒ git checkout <branchname>
-```
-
-### 원격에서 삭제된 branch 로컬에 반영
-
-```
-▒ git remote prune origin
-```
-
-
-### 유효하지 않은 원격 branch clean-up
-```
-▒ git remote prune origin
 ```
 
 
